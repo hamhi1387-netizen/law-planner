@@ -32,15 +32,24 @@ label b{font-weight:600;display:block}
 #pomo{position:fixed;bottom:12px;left:12px;right:12px;max-width:360px;z-index:3;text-align:center;box-shadow:0 8px 30px #0005}
 #time{font-size:44px;font-weight:800;color:var(--br)}
 [hidden]{display:none!important}
+.dark{--bg:#0b0820;--card:#17132f;--soft:#221c44;--line:#3a3170;--br:#8b5cf6}
+body{background:radial-gradient(circle at 80% 0,#7c3aed33,transparent 40%),radial-gradient(circle at 0 40%,#06b6d433,transparent 40%),var(--bg)}
+.card{border-radius:22px;box-shadow:0 8px 28px #0002}
+button.on{background:linear-gradient(120deg,#8b5cf6,#ec4899)}
+.bar i{background:linear-gradient(90deg,#06b6d4,#8b5cf6)}
+.hero{display:flex;gap:18px;align-items:center}.hero h2{margin:0;font-size:22px}
+.ring{width:120px;height:120px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(var(--card) 57%,transparent 59%),conic-gradient(#ec4899 calc(var(--p)*1%),var(--soft) 0);font-size:24px}
+label{transition:.2s}label:active{transform:scale(.97)}
+article.win{border-color:#34d399;box-shadow:0 0 24px #34d39966}
 </style>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#8b5cf6">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 </head>
 <body>
 <header><div class="row">
-<div><h1>⚖️ برنامه‌ریز مطالعاتی حقوق (ترم اول)</h1><small>۵ دی تا ۲۵ دی ۱۴۰۵ • ۲۱ روز • ۹۵۹ صفحه جدید</small></div>
+<div><h1>⚖️ برنامه‌ریز حقوق ✨ پرو</h1><small>۵ دی تا ۲۵ دی ۱۴۰۵ • ۲۱ روز • ۹۵۹ صفحه جدید</small></div>
 <div><button id="openP">⏱ تایمر تمرکز</button> <button id="theme">🌓</button> <button id="reset">↻ بازنشانی</button></div>
 </div></header>
 <main>
@@ -69,16 +78,16 @@ const D=[
 ['یکشنبه ۶ دی','۵۶ صفحه جدید','۸–۱۲|مقدمه علم حقوق (۲۴ ص جدید)|H','۱۲–۱۴|کلاس مجازی|c;۱۴–۱۶|غذا / استراحت|r;۱۶–۱۸|ورزش (۱)|w','۱۸–۱۹:۳۰|قانون اساسی (۱۲ ص جدید)|A;۲۰–۲۲|مدنی۱ (۲۰ ص جدید)|M'],
 ['دوشنبه ۷ دی','۳۵ صفحه جدید','۸–۱۰|جزا (۱۵ ص جدید)|J;۱۰–۱۲|کلاس مجازی|c','۱۲–۱۷|کلاس مجازی (غذا در تایم استراحت)|c;۱۷–۱۸|استراحت|r','۱۸–۲۰:۳۰|مدنی۱ (۲۰ ص جدید)|M;۲۱–۲۲:۳۰|مرور مقدمه قبلی (۳۰ ص)|r'],
 ['سه‌شنبه ۸ دی','۳۵ صفحه جدید','۸–۱۰|قانون اساسی (۱۵ ص جدید)|A;۱۰–۱۲|کلاس مجازی|c','۱۲–۱۸|کلاس مجازی (غذا در تایم استراحت)|c','۱۸–۱۹|کلاس مجازی|c;۲۰–۲۲:۳۰|مقدمه علم حقوق (۲۰ ص جدید)|H'],
-['چهارشنبه ۹ دی','۴۰ صفحه جدید','۸–۱۰|کلاس مجازی|c;۱۰–۱۲|مدنی۱ (۲۲ ص جدید)|M','۱۲–۱۵|غذا و خواب|r;۱۵–۱۸|کلاس مجازی (عصر)|c;۱۶–۱۸|ورزش (۲) (یا جابه‌جا با استراحت)|w','۱۸–۲۰|جزا (۱۸ ص جدید)|J;۲۰:۳۰–۲۲|مرور مقدمه قبلی (۳۰ ص باقی)|r'],
-['پنجشنبه ۱۰ دی','۴۹ صفحه جدید','۸–۱۰|کلاس مجازی|c;۱۰–۱۲|مقدمه علم حقوق (۲۰ ص جدید)|H','۱۲–۱۵|غذا و خواب|r;۱۵–۱۶|قانون اساسی (۹ ص جدید)|A;۱۶–۱۸|ورزش (۳)|w','۱۸–۲۰|مدنی۱ (۲۰ ص جدید)|M;۲۰:۳۰–۲۲|مرور جزا قبلی (۳۳ ص)|r'],
-['جمعه ۱۱ دی','۳۰ ص جدید - روز سبک و جبران','۸–۱۲|استراحت / آزاد (یا جبران عقب‌ماندگی)|r','۱۲–۱۵|غذا و خواب|r;۱۵–۱۷|جزا (۲۰ ص جدید)|J;۱۷–۱۸|قانون اساسی (۱۰ ص جدید)|A','۱۸:۳۰–۲۱|مرور کلی هفته اول|r'],
+['چهارشنبه ۹ دی','۴۶ صفحه جدید','۸–۱۰|کلاس مجازی|c;۱۰–۱۲|مدنی۱ (۲۲ ص جدید)|M','۱۲–۱۵|غذا و خواب|r;۱۵–۱۸|کلاس مجازی (عصر)|c;۱۶–۱۸|ورزش (۲) (یا جابه‌جا با استراحت)|w','۱۸–۲۰|جزا (۱۸ ص جدید)|J;۲۰:۳۰–۲۲|مرور مقدمه قبلی (۳۰ ص باقی)|r;۲۲–۲۲:۳۰|➕ جزا (۶ ص جدید)|J'],
+['پنجشنبه ۱۰ دی','۵۵ صفحه جدید','۸–۱۰|کلاس مجازی|c;۱۰–۱۲|مقدمه علم حقوق (۲۰ ص جدید)|H','۱۲–۱۵|غذا و خواب|r;۱۵–۱۶|قانون اساسی (۹ ص جدید)|A;۱۶–۱۸|ورزش (۳)|w','۱۸–۲۰|مدنی۱ (۲۰ ص جدید)|M;۲۰:۳۰–۲۲|مرور جزا قبلی (۳۳ ص)|r;۲۲–۲۲:۳۰|➕ مقدمه علم حقوق (۶ ص جدید)|H'],
+['جمعه ۱۱ دی','۴۴ ص جدید - روز سبک و جبران','۱۱–۱۲|استراحت / آزاد (یا جبران عقب‌ماندگی)|r;۸–۹|➕ مدنی۱ (۸ ص جدید)|M;۹–۱۰|➕ مقدمه علم حقوق (۶ ص جدید)|H','۱۲–۱۵|غذا و خواب|r;۱۵–۱۷|جزا (۲۰ ص جدید)|J;۱۷–۱۸|قانون اساسی (۱۰ ص جدید)|A','۱۸:۳۰–۲۱|مرور کلی هفته اول|r'],
 ['شنبه ۱۲ دی','۷۴ صفحه جدید','۸–۱۰|کلاس مجازی|c;۱۰–۱۲|مدنی۱ (۲۲ ص جدید)|M','۱۲–۱۵|غذا و خواب|r;۱۵–۱۸|مقدمه علم حقوق (۲۴ ص جدید)|H','۱۸:۳۰–۲۱|جزا (۱۸ ص جدید)|J;۲۱–۲۲:۳۰|قانون اساسی (۱۰ ص جدید)|A'],
-['یکشنبه ۱۳ دی','۵۲ صفحه جدید','۸–۱۲|مدنی۱ (۳۰ ص جدید)|M','۱۲–۱۴|کلاس مجازی|c;۱۴–۱۶|غذا / استراحت|r;۱۶–۱۸|ورزش (۱)|w','۱۸:۳۰–۲۱|مقدمه علم حقوق (۲۲ ص جدید)|H;۲۱–۲۲:۳۰|مرور سریع مطالب دیروز|r'],
+['یکشنبه ۱۳ دی','۵۸ صفحه جدید','۱۱–۱۲|مدنی۱ (۳۰ ص جدید)|M','۱۲–۱۴|کلاس مجازی|c;۱۴–۱۶|غذا / استراحت|r;۱۶–۱۸|ورزش (۱)|w;۱۴–۱۵|➕ مدنی۱ (۶ ص جدید)|M','۱۸:۳۰–۲۱|مقدمه علم حقوق (۲۲ ص جدید)|H;۲۱–۲۲:۳۰|مرور سریع مطالب دیروز|r'],
 ['دوشنبه ۱۴ دی','۵۰ صفحه جدید','۸–۱۰|جزا (۱۸ ص جدید)|J;۱۰–۱۲|کلاس مجازی|c','۱۲–۱۷|کلاس مجازی|c;۱۷–۱۸|استراحت|r','۱۸:۳۰–۲۱|قانون اساسی (۱۸ ص جدید)|A;۲۱–۲۲:۳۰|مدنی۱ (۱۴ ص جدید)|M'],
 ['سه‌شنبه ۱۵ دی','۳۸ صفحه جدید','۸–۱۰|مقدمه علم حقوق (۱۸ ص جدید)|H;۱۰–۱۲|کلاس مجازی|c','۱۲–۱۸|کلاس مجازی|c','۱۸–۱۹|کلاس مجازی|c;۲۰–۲۲:۳۰|جزا (۲۰ ص جدید)|J'],
 ['چهارشنبه ۱۶ دی','۴۴ صفحه جدید','۸–۱۰|کلاس مجازی|c;۱۰–۱۲|مدنی۱ (۲۲ ص جدید)|M','۱۲–۱۵|غذا و خواب|r;۱۵–۱۸|کلاس عصر (۳ ساعت)|c','۱۶–۱۸|ورزش (۲) (یا ۱۸–۲۰)|w;۲۰–۲۲:۳۰|مقدمه علم حقوق (۲۲ ص جدید)|H'],
-['پنجشنبه ۱۷ دی','۴۸ صفحه جدید','۸–۱۰|کلاس مجازی|c;۱۰–۱۲|قانون اساسی (۱۸ ص جدید)|A','۱۲–۱۵|غذا و خواب|r;۱۵–۱۶|مدنی۱ (۱۰ ص جدید)|M;۱۶–۱۸|ورزش (۳)|w','۱۸:۳۰–۲۱|جزا (۲۰ ص جدید)|J;۲۱–۲۲:۳۰|مرور سریع هفته|r'],
-['جمعه ۱۸ دی','۴۰ ص جدید - روز جبران و مرور','۸–۱۲|آزاد / جبران عقب‌ماندگی‌های احتمالی|r','۱۲–۱۵|غذا و خواب|r;۱۵–۱۷|مقدمه علم حقوق (۲۴ ص جدید)|H;۱۷–۱۸|قانون اساسی (۱۶ ص جدید)|A','۱۸:۳۰–۲۱|مرور نکات کلیدی مدنی۱ و جزا|r'],
+['پنجشنبه ۱۷ دی','۵۴ صفحه جدید','۸–۱۰|کلاس مجازی|c;۱۰–۱۲|قانون اساسی (۱۸ ص جدید)|A','۱۲–۱۵|غذا و خواب|r;۱۵–۱۶|مدنی۱ (۱۰ ص جدید)|M;۱۶–۱۸|ورزش (۳)|w;۱۴–۱۵|➕ جزا (۶ ص جدید)|J','۱۸:۳۰–۲۱|جزا (۲۰ ص جدید)|J;۲۱–۲۲:۳۰|مرور سریع هفته|r'],
+['جمعه ۱۸ دی','۶۳ ص جدید - روز جبران و مرور','۱۱–۱۲|آزاد / جبران عقب‌ماندگی‌های احتمالی|r;۸–۹|➕ مدنی۱ (۸ ص جدید)|M;۹–۱۰|➕ مقدمه علم حقوق (۸ ص جدید)|H;۱۰–۱۱|➕ جزا (۷ ص جدید)|J','۱۲–۱۵|غذا و خواب|r;۱۵–۱۷|مقدمه علم حقوق (۲۴ ص جدید)|H;۱۷–۱۸|قانون اساسی (۱۶ ص جدید)|A','۱۸:۳۰–۲۱|مرور نکات کلیدی مدنی۱ و جزا|r'],
 ['شنبه ۱۹ دی','۷۷ صفحه جدید','۸–۱۰|کلاس مجازی|c;۱۰–۱۲|مدنی۱ (۲۲ ص جدید)|M','۱۲–۱۵|غذا و خواب|r;۱۵–۱۸|مقدمه علم حقوق (۲۴ ص جدید)|H','۱۸:۳۰–۲۱|جزا (۱۹ ص جدید)|J;۲۱–۲۲:۳۰|قانون اساسی (۱۲ ص جدید)|A'],
 ['یکشنبه ۲۰ دی','۶۶ صفحه جدید','۸–۱۲|مدنی۱ (۳۰ ص جدید)|M','۱۲–۱۴|کلاس مجازی|c;۱۴–۱۶|غذا / استراحت|r;۱۶–۱۸|ورزش (۱)|w','۱۸:۳۰–۲۱|مقدمه علم حقوق (۲۴ ص جدید)|H;۲۱–۲۲:۳۰|قانون اساسی (۱۲ ص جدید)|A'],
 ['دوشنبه ۲۱ دی','۶۴ صفحه جدید','۸–۱۰|جزا (۱۹ ص جدید)|J;۱۰–۱۲|کلاس مجازی|c','۱۲–۱۷|کلاس مجازی|c;۱۷–۱۸|استراحت|r','۱۸:۳۰–۲۱|مدنی۱ (۳۰ ص جدید - پایان کتاب)|M;۲۱–۲۲:۳۰|مقدمه علم حقوق (۱۵ ص جدید)|H'],
@@ -90,30 +99,31 @@ const DAYS=D.map((d,i)=>({id:'d'+(i+1),week:Math.floor(i/7)+1,title:d[0],target:
 const [time,text,c]=x.split('|'),book='MHJA'.includes(c)?c:null;
 return{id:`d${i+1}-${'mne'[j]}${k+1}`,time,text,book,type:book?'study':{c:'class',w:'workout',r:'review'}[c],pages:book?en(text.match(/\(([۰-۹]+) ص/)[1]):0}}))}));
 const ALL=DAYS.flatMap(d=>d.slots.flat());
-const KEY='law_planner_1405_state_v1';
-let S={checked:{},notes:{},theme:'light'},week='all',filter='all';
-try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
+const KEY='law_planner_pro_v1';
+let S={checked:{},notes:{},theme:'dark'},week='today',filter='all';
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('law_planner_1405_state_v1'))}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const bar=(p,c)=>`<div class="bar"><i style="width:${p}%;${c?'background:'+c:''}"></i></div>`;
 const done=a=>a.filter(t=>S.checked[t.id]);
 const sum=a=>a.reduce((n,t)=>n+t.pages,0);
+const today=()=>{const n=new Date();return Math.min(21,Math.max(1,Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,11,26))/864e5)+1))};
 function dash(){
 const p=sum(done(ALL)),n=done(ALL).length,pc=Math.round(p/959*100);
-$('total').innerHTML=`<div class="row"><h3>پیشرفت کل مطالعه</h3><b>${fa(pc)}٪</b></div>صفحات جدید: ${fa(p)} / ${fa(959)}${bar(pc)}تسک‌ها: ${fa(n)} / ${fa(ALL.length)}${bar(n/ALL.length*100,'#10b981')}<small>۲۱ روز • ورزش ۳ × ۲ ساعت (۱۶–۱۹) • تمام کلاس‌ها مجازی</small>`;
+$('total').innerHTML=`<div class="hero"><div class="ring" style="--p:${pc}"><b>${fa(pc)}٪</b></div><div><h2>روز ${fa(today())} از ۲۱</h2><div>📚 ${fa(p)} از ${fa(959)} صفحه</div><div>✅ ${fa(n)} از ${fa(ALL.length)} تسک</div><div>⏳ ${fa(21-today())} روز بعد از امروز</div></div></div>`;
 $('books').innerHTML=BOOKS.map(([id,name,total,prev,c])=>{const x=sum(done(ALL).filter(t=>t.book===id)),r=total-prev,q=Math.min(100,Math.round(x/r*100));return`<div class="card"><div class="row"><h3 style="color:${c}">● ${name}</h3><b>${fa(q)}٪</b></div>${bar(q,c)}<small>کل: ${fa(total)} | قبلی: ${fa(prev)} | جدید: ${fa(x)} / ${fa(r)} ص</small></div>`}).join('')}
 const TIPS=[['قانون ۱۵ دقیقه قبل از ۲۲:۳۰','در پایان هر شب (۲۲:۱۵ تا ۲۲:۳۰) فقط فهرست مطالب، تیترها و مواد قانونی صفحاتی را که همان روز خوانده‌ای یک‌بار چشمی مرور کن. این کار جایگزین ساعت‌ها مرور اضافه می‌شود و حافظه بلندمدت را فعال نگه می‌دارد.'],['با دوشنبه و سه‌شنبه جنگ نکن','در این دو روز به‌دلیل ساعات طولانی کلاس مجازی (۱۰ تا ۱۷ و ۱۰ تا ۱۹)، حجم صفحات سبک‌تر چیده شده تا فرسوده نشوی. انرژی ذهنی‌ات را برای روزهای پربازده‌تر (شنبه، یکشنبه و پنجشنبه) حفظ کن.'],['نظم و انعطاف روز جمعه','صبح جمعه‌ها به‌عنوان «بافر جبرانی» خالی گذاشته شده است. اگر در طول هفته از یکی از کتاب‌ها عقب ماندی، صبح جمعه بهترین زمان برای جبران بدون استرس است.'],['قانون ثابت روزانه','ساعت ۲۲:۳۰ خط پایان مطالعه است. استراحت کافی، خواب و غذای ظهر (۳ ساعت) و ۳ جلسه ورزش ۲ ساعته در هفته (بازه ۱۶ تا ۱۹) ضامن حفظ تمرکز در این ۲۱ روز فشرده هستند.']];
 const TAG={study:'📖',class:'🎓 کلاس',workout:'🏃 ورزش',review:'🔁 مرور/استراحت'};
 function tabs(el,items,cur){$(el).innerHTML=items.map(([v,l])=>`<button data-v="${v}" class="${v===cur?'on':''}">${l}</button>`).join('')}
 function render(){
 dash();
-tabs('weeks',[['all','همه هفته‌ها'],['1','هفته اول (۵ تا ۱۱ دی)'],['2','هفته دوم (۱۲ تا ۱۸ دی)'],['3','هفته سوم (۱۹ تا ۲۵ دی)'],['tips','نکات طلایی و قوانین']],week);
+tabs('weeks',[['today','🔥 امروز'],['all','همه هفته‌ها'],['1','هفته اول (۵ تا ۱۱ دی)'],['2','هفته دوم (۱۲ تا ۱۸ دی)'],['3','هفته سوم (۱۹ تا ۲۵ دی)'],['tips','نکات طلایی و قوانین']],week);
 tabs('filters',[['all','همه'],['study','فقط مطالعه جدید'],['class','کلاس مجازی'],['workout','ورزش'],['review','مرور و استراحت']],filter);
 $('filters').hidden=week==='tips';
 if(week==='tips'){$('days').innerHTML=TIPS.map(t=>`<div class="card"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');return}
-$('days').innerHTML=DAYS.filter(d=>week==='all'||d.week==week).map(d=>{
+$('days').innerHTML=DAYS.filter(d=>week==='all'||(week==='today'?d.id==='d'+today():d.week==week)).map(d=>{
 const a=d.slots.flat(),n=done(a).length,i=+d.id.slice(1);
 const head=week==='all'&&i%7===1?`<h2>${['هفته اول: پیشروی اصلی + مرور مطالب قبلی','هفته دوم: شتاب پیشروی','هفته سوم: اتمام کتاب‌ها + جمع‌بندی نهایی'][d.week-1]}</h2>`:'';
-return head+`<article class="card" ${i===18?'style="border-color:#10b981"':''}><div class="row"><div><h3>${d.title}</h3><small>${d.target}</small></div><b>${fa(n)} / ${fa(a.length)} (${fa(Math.round(n/a.length*100))}٪)</b></div><div class="grid">${d.slots.map((s,j)=>`<div class="slot"><small>${['☀️ صبح (۰۷:۳۰ – ۱۲:۰۰)','🌤 ظهر (۱۲:۰۰ – ۱۸:۰۰)','🌙 شب (۱۸:۰۰ – ۲۲:۳۰)'][j]}</small>${s.filter(t=>filter==='all'||t.type===filter).map(t=>`<label><input type="checkbox" data-id="${t.id}" ${S.checked[t.id]?'checked':''}><span><small>${t.time} ${TAG[t.type]}</small><b>${t.text}</b></span></label>`).join('')||'<div><small>موردی با این فیلتر نیست</small></div>'}</div>`).join('')}</div><input class="note" data-day="${d.id}" value="${(S.notes[d.id]||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="یادداشت کوتاه برای این روز..."></article>`}).join('')}
+return head+`<article class="card ${n===a.length?'win':''}"><div class="row"><div><h3>${d.title}${n===a.length?' 🏆':''}</h3><small>${d.target}</small></div><b>${fa(n)} / ${fa(a.length)} (${fa(Math.round(n/a.length*100))}٪)</b></div><div class="grid">${d.slots.map((s,j)=>`<div class="slot"><small>${['☀️ صبح (۰۷:۳۰ – ۱۲:۰۰)','🌤 ظهر (۱۲:۰۰ – ۱۸:۰۰)','🌙 شب (۱۸:۰۰ – ۲۲:۳۰)'][j]}</small>${s.filter(t=>filter==='all'||t.type===filter).map(t=>`<label><input type="checkbox" data-id="${t.id}" ${S.checked[t.id]?'checked':''}><span><small>${t.time} ${TAG[t.type]}</small><b>${t.text}</b></span></label>`).join('')||'<div><small>موردی با این فیلتر نیست</small></div>'}</div>`).join('')}</div><input class="note" data-day="${d.id}" value="${(S.notes[d.id]||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="یادداشت کوتاه برای این روز..."></article>`}).join('')}
 $('days').onchange=e=>{const id=e.target.dataset.id;if(id){S.checked[id]=e.target.checked;save();render()}};
 $('days').oninput=e=>{const d=e.target.dataset.day;if(d){S.notes[d]=e.target.value;save()}};
 $('weeks').onclick=e=>{const v=e.target.dataset.v;if(v){week=v;render()}};

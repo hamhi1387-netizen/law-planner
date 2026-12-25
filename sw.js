@@ -1,10 +1,10 @@
-const CACHE = 'law-planner-v1';
+const CACHE = 'law-planner-v2';
 const LOCAL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap';
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
-  await c.addAll(LOCAL);
+  await c.addAll(LOCAL.map(u => new Request(u, { cache: 'reload' })));
   try {
     const css = await fetch(FONTS);
     const text = await css.clone().text();
